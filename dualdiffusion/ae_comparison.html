@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Autoencoder Comparison</title>
+    <meta property="og:title" content="Audio Autoencoder Comparison"/>
+    <meta name="description" content="Listening comparison of music reconstructions from open source audio autoencoders">
+    <meta property="og:description" content="Listening comparison of music reconstructions from open source audio autoencoders"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://www.g-diffuser.com/dualdiffusion/ae_comparison.html"/>
+    <meta name="author" content="Christopher Friesen">
+
+    <link rel="stylesheet" href="../css.css">
+    <link rel="stylesheet" href="ae_player.css">
+    <style>
+        body {
+            font-family: 'Barlow', serif;
+            background-color: #222;
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        a { color: violet; }
+        a:hover { color: rgb(255, 168, 255); }
+        .page {
+            width: 100%;
+            max-width: 112rem;
+            margin: 0 auto;
+            padding: 0 2rem;
+            box-sizing: border-box;
+        }
+        .page h1 { font-size: 4rem; margin: 3rem 0 1rem; }
+        .page p { color: #c8c8d0; max-width: 90ch; }
+        footer { text-align: center; margin: 3rem 0; }
+    </style>
+</head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y8JZFYW6V0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y8JZFYW6V0');
+</script>
+
+<body>
+    <div class="page">
+        <h1>Audio Autoencoder Comparison</h1>
+        <p>
+            Reconstructions of the same music clips from my autoencoder and other recent open source audio autoencoders.
+            Press play (or click anywhere on a waveform) to start a clip, then click any version on the left to switch
+            to it without interrupting playback. Click or drag on the waveform to seek.
+        </p>
+        <p>
+            Audio for a clip is only downloaded when you start playing it.
+            <a href="index.html">&larr; Back to Dual Diffusion</a>
+        </p>
+
+        <div id="players"></div>
+
+        <footer><a href="index.html">&larr; Back to Dual Diffusion</a></footer>
+    </div>
+
+    <script src="ae_player.js"></script>
+    <script>
+        AEPlayer.init(document.getElementById("players"), []);
+    </script>
+</body>
+</html>
