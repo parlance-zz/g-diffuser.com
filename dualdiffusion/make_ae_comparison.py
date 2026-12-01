@@ -177,9 +177,19 @@ page_template = """<!DOCTYPE html>
                 <h1>Latent Representations</h1>
                 <p>Some text about the latent representations of the q432 autoencoder.</p>
                 <p>32khz stereo audio, 250hz MDCT frame rate. 15hz latents with 24px * 8ch = 192 channels (21:1 vs critical audio, 192:1 vs input/output Q-PSD)</p>
+                <p>Both models are fully convolutional with <a href="https://arxiv.org/abs/2312.02696", target="_blank">EDM2</a>-style weight normalization for efficient training with short crops, and fast inference.</p>
                 <p>Blah blah 2D vs 1D blah blah equivariance blah blah</p>
             </div>
             <img src="q432_latents.png" alt="19 sample latents (45 seconds)" width="680px">
+        </div>
+
+        <div class="diagram-row">
+            <div class="diagram-text">
+                <h1>Training</h1>
+                <p>Autoencoder (35M parameters) trained for 123540 steps on 2x 5090 GPUs over 8.5 days (4 second crops, 280 total batch size).</p>
+                <p>Diffusion decoder (55M parameters) trained for N steps on 2x 5090 GPUs over N days (4 second crops, 384 total batch size).</p>
+                <p>Customized Muon optimizer featuring <a href="https://arxiv.org/abs/2510.05491" target="_blank">Nor-Muon</a>, <a href="https://arxiv.org/abs/2609.09676" target="_blank">Muon-C</a>, and group-convolution-aware sub-matrix orthogonalization.</p>
+            </div>
         </div>
     </div>
 </body>
