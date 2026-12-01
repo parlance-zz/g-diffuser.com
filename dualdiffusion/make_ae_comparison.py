@@ -98,8 +98,21 @@ page_template = """<!DOCTYPE html>
             padding: 0 2rem;
             box-sizing: border-box;
         }
+        .center-img {
+            display: block;
+            margin: 0 auto;
+            max-width: 100%; /* Prevents overflow on small screens */
+            height: auto;
+        }
         .page h1 { font-size: 4rem; margin: 3rem 0 1rem; }
         .page p { color: #c8c8d0; max-width: 90ch; }
+        .diagram-row { display: flex; align-items: flex-start; gap: 2rem; }
+        .diagram-text { flex: 1; min-width: 0; }
+        .diagram-row img { width: min(50%, 800px); height: auto; margin-left: auto; }
+        @media (max-width: 640px) {
+            .diagram-row { flex-direction: column; }
+            .diagram-row img { width: 100%; }
+        }
         footer { text-align: center; margin: 3rem 0; }
     </style>
 </head>
@@ -117,24 +130,58 @@ page_template = """<!DOCTYPE html>
     <div class="page">
         <h1>Audio Autoencoder Comparison</h1>
         <p>
-            Reconstructions of the same music clips from my autoencoder and other recent open source audio autoencoders.
+            Reconstructions of sample clips with q432 vs popular open source audio autoencoders.
             Press play (or click anywhere on a waveform) to start a clip, then click any version on the left to switch
-            to it without interrupting playback. Click or drag on the waveform to seek.
+            without interrupting playback. Click on the waveform to seek.
         </p>
         <p>
             Audio for a clip is only downloaded when you start playing it.
-            <a href="index.html">&larr; Back to Dual Diffusion</a>
+            <a href="index.html"><br>&larr; Back to Dual Diffusion</a>
         </p>
 
         <div id="players"></div>
 
-        <footer><a href="index.html">&larr; Back to Dual Diffusion</a></footer>
+        <footer style="text-align: left;"><a href="index.html">&larr; Back to Dual Diffusion</a></footer>
     </div>
 
     <script src="ae_player.js"></script>
     <script>
         AEPlayer.init(document.getElementById("players"), __CLIPS__);
     </script>
+
+    <div class="page" id="about">
+        <div class="diagram-row">
+            <div class="diagram-text">
+                <h1 style="padding-top: 1rem;">About q432</h1>
+                <p>The q432 autoencoder consists of a spectrogram autoencoder that conditions a light-weight diffusion model, denoising the corresponding MDCT.</p>
+                <p>Rather than a mel-scale spectrogram, q432 uses 4 special linear-scale spectrograms. These spectrograms have window functions that are
+                complex linear combinations of the first 2 hermite functions, with coefficients that are not collinear in the complex plane.</p>
+                <p>Together they are sufficient to uniquely determine determine the phase of the underlying signal up to a global phase factor, as proven in the paper:</p>
+                <p>"Multi-Window STFT Phase Retrieval Lattice Uniqueness" (<a href="https://arxiv.org/pdf/2207.10620" target="_blank">https://arxiv.org/pdf/2207.10620</a>) by PHILIPP GROHS, LUKAS LIEHR, AND MARTIN RATHMAIR</p>
+            </div>
+            <img src="qpsd_flow.svg" alt="Flow diagram of Q-PSD transform" width="800" height="800">
+        </div>
+
+        <div class="diagram-row">
+            <img src="waveform_comparison.png" style="padding-top: 2rem;"alt="Flow diagram of QPSD transform" width="800" height="800">
+            <div class="diagram-text">
+                <h1>Spectral Models and PSD</h1>
+                <p>Some text here about the advantages and inherent limitations of PSD-based spectral models.</p>
+                <p>Some more text</p>
+                <p>Even more text</p>
+            </div>
+        </div>
+        
+        <div class="diagram-row">
+            <div class="diagram-text">
+                <h1>Latent Representations</h1>
+                <p>Some text about the latent representations of the q432 autoencoder.</p>
+                <p>32khz stereo audio, 250hz MDCT frame rate. 15hz latents with 24px * 8ch = 192 channels (21:1 vs critical audio, 192:1 vs input/output Q-PSD)</p>
+                <p>Blah blah 2D vs 1D blah blah equivariance blah blah</p>
+            </div>
+            <img src="q432_latents.png" alt="19 sample latents (45 seconds)" width="680px">
+        </div>
+    </div>
 </body>
 </html>
 """
